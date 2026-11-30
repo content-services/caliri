@@ -3868,7 +3868,7 @@ func (r ApiRegenerateEntitlementCertificatesRequest) LazyRegen(lazyRegen bool) A
 	return r
 }
 
-// Whether or not to remove unnecessary or unused entitlements for the consumer before regenerating certificates 
+// Whether or not to remove unnecessary or unused entitlements for the consumer before regenerating certificates. This field takes precedence over regenerating the entitlement passed with the &#39;entitlement&#39; field during SCA mode (meaning, that entitlement will be revoked/deleted along all others instead of regenerated). 
 func (r ApiRegenerateEntitlementCertificatesRequest) CleanupEntitlements(cleanupEntitlements bool) ApiRegenerateEntitlementCertificatesRequest {
 	r.cleanupEntitlements = &cleanupEntitlements
 	return r
