@@ -863,7 +863,7 @@ func main() {
 	consumerUuid := "consumerUuid_example" // string | The UUID of the target consumer.
 	cdnLabel := "cdnLabel_example" // string | The lable of the target CDN. (optional)
 	webappPrefix := "webappPrefix_example" // string | The URL pointing to the manifest's originating web application. (optional)
-	apiUrl := "apiUrl_example" // string | The URL pointing to the manifest's originating candlepin API. (optional)
+	apiUrl := "apiUrl_example" // string | The api_url query parameter is deprecated and will be silently ignored. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -895,7 +895,7 @@ Name | Type | Description  | Notes
 
  **cdnLabel** | **string** | The lable of the target CDN. | 
  **webappPrefix** | **string** | The URL pointing to the manifest&#39;s originating web application. | 
- **apiUrl** | **string** | The URL pointing to the manifest&#39;s originating candlepin API. | 
+ **apiUrl** | **string** | The api_url query parameter is deprecated and will be silently ignored. | 
 
 ### Return type
 
@@ -1935,7 +1935,7 @@ func main() {
 	consumerUuid := "consumerUuid_example" // string | The UUID of the Consumer
 	entitlement := "entitlement_example" // string | Entitlement ID (optional)
 	lazyRegen := true // bool | Lazy regeneration of entitlement certs (optional) (default to true)
-	cleanupEntitlements := true // bool | Whether or not to remove unnecessary or unused entitlements for the consumer before regenerating certificates  (optional) (default to false)
+	cleanupEntitlements := true // bool | Whether or not to remove unnecessary or unused entitlements for the consumer before regenerating certificates. This field takes precedence over regenerating the entitlement passed with the 'entitlement' field during SCA mode (meaning, that entitlement will be revoked/deleted along all others instead of regenerated).  (optional) (default to false)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -1965,7 +1965,7 @@ Name | Type | Description  | Notes
 
  **entitlement** | **string** | Entitlement ID | 
  **lazyRegen** | **bool** | Lazy regeneration of entitlement certs | [default to true]
- **cleanupEntitlements** | **bool** | Whether or not to remove unnecessary or unused entitlements for the consumer before regenerating certificates  | [default to false]
+ **cleanupEntitlements** | **bool** | Whether or not to remove unnecessary or unused entitlements for the consumer before regenerating certificates. This field takes precedence over regenerating the entitlement passed with the &#39;entitlement&#39; field during SCA mode (meaning, that entitlement will be revoked/deleted along all others instead of regenerated).  | [default to false]
 
 ### Return type
 

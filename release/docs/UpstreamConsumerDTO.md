@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **Name** | Pointer to **string** |  | [optional] 
 **ApiUrl** | Pointer to **string** |  | [optional] 
 **WebUrl** | Pointer to **string** |  | [optional] 
+**CdnUrl** | Pointer to **string** |  | [optional] 
 **OwnerId** | Pointer to **string** |  | [optional] 
 **ContentAccessMode** | Pointer to **string** |  | [optional] 
 **Type** | Pointer to [**ConsumerTypeDTO**](ConsumerTypeDTO.md) |  | [optional] 
@@ -209,6 +210,31 @@ SetWebUrl sets WebUrl field to given value.
 `func (o *UpstreamConsumerDTO) HasWebUrl() bool`
 
 HasWebUrl returns a boolean if a field has been set.
+
+### GetCdnUrl
+
+`func (o *UpstreamConsumerDTO) GetCdnUrl() string`
+
+GetCdnUrl returns the CdnUrl field if non-nil, zero value otherwise.
+
+### GetCdnUrlOk
+
+`func (o *UpstreamConsumerDTO) GetCdnUrlOk() (*string, bool)`
+
+GetCdnUrlOk returns a tuple with the CdnUrl field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCdnUrl
+
+`func (o *UpstreamConsumerDTO) SetCdnUrl(v string)`
+
+SetCdnUrl sets CdnUrl field to given value.
+
+### HasCdnUrl
+
+`func (o *UpstreamConsumerDTO) HasCdnUrl() bool`
+
+HasCdnUrl returns a boolean if a field has been set.
 
 ### GetOwnerId
 

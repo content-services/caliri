@@ -3,7 +3,7 @@ info:
   description: Candlepin is a subscription management server written in Java. It helps
     with management of software subscriptions.
   title: Candlepin
-  version: 5.0.4
+  version: 5.0.5
 servers:
 - url: /candlepin
 security:
@@ -1574,7 +1574,9 @@ paths:
         style: form
       - description: |
           Whether or not to remove unnecessary or unused entitlements for the consumer before regenerating
-          certificates
+          certificates. This field takes precedence over regenerating the entitlement passed with the
+          'entitlement' field during SCA mode (meaning, that entitlement will be revoked/deleted along all
+          others instead of regenerated).
         explode: true
         in: query
         name: cleanup_entitlements
@@ -2757,7 +2759,9 @@ paths:
         schema:
           type: string
         style: form
-      - description: The URL pointing to the manifest's originating candlepin API.
+      - deprecated: true
+        description: The api_url query parameter is deprecated and will be silently
+          ignored.
         explode: true
         in: query
         name: api_url
@@ -13172,6 +13176,7 @@ components:
           uuid: uuid
           name: name
           apiUrl: apiUrl
+          cdnUrl: cdnUrl
           webUrl: webUrl
           ownerId: ownerId
           contentAccessMode: contentAccessMode
@@ -13193,6 +13198,8 @@ components:
             type: string
           apiUrl:
             type: string
+          cdnUrl:
+            type: string
           webUrl:
             type: string
           ownerId:
@@ -13210,6 +13217,7 @@ components:
         uuid: uuid
         name: name
         apiUrl: apiUrl
+        cdnUrl: cdnUrl
         webUrl: webUrl
         ownerId: ownerId
         contentAccessMode: contentAccessMode
@@ -13332,6 +13340,7 @@ components:
           name: name
           apiUrl: apiUrl
           webUrl: webUrl
+          cdnUrl: cdnUrl
           ownerId: ownerId
           contentAccessMode: contentAccessMode
           type:
@@ -15857,6 +15866,8 @@ components:
             type: string
           webUrl:
             type: string
+          cdnUrl:
+            type: string
           ownerId:
             type: string
           contentAccessMode:
@@ -15875,6 +15886,7 @@ components:
         name: name
         apiUrl: apiUrl
         webUrl: webUrl
+        cdnUrl: cdnUrl
         ownerId: ownerId
         contentAccessMode: contentAccessMode
         type:
@@ -15910,6 +15922,8 @@ components:
             type: string
           webUrl:
             type: string
+          cdnUrl:
+            type: string
           ownerId:
             type: string
           contentAccessMode:
@@ -15927,6 +15941,7 @@ components:
         name: name
         apiUrl: apiUrl
         webUrl: webUrl
+        cdnUrl: cdnUrl
         ownerId: ownerId
         contentAccessMode: contentAccessMode
         type:
